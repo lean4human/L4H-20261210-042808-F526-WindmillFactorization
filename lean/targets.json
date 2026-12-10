@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042808-F526-WindmillFactorization",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $d\\ge 1$ and $t\\ge 3$, form the windmill graph $W_{d,t}$ from $d$ copies of the complete graph $K_t$ by identifying one vertex of each copy into a single hub. The copies share only the hub. Determine all pairs for which the windmill is factorable in the sense below. Prove the following classification.\n\n$$\nW_{d,t}\\text{ is factorable}\\quad\\Longleftrightarrow\\quad d=1\\ \\text{ and }\\ t\\equiv 1\\pmod{4}.\n$$",
+          "title": "Adjacency-matrix factorization of windmill graphs",
+          "value": "This classification determines whether gluing complete graphs at a common hub can yield new factorizable graphs beyond the single-blade complete graphs."
+        },
+        "zh": {
+          "statement": "取整数 $d\\ge 1$ 和 $t\\ge 3$。从 $d$ 个完全图 $K_t$ 的副本中各取一个顶点，把它们合并为同一个公共顶点，得到风车图 $W_{d,t}$。各副本只共用这个顶点。确定哪些参数对使风车图在下述意义下可分解，并证明以下分类。\n\n$$\nW_{d,t}\\text{ 可分解}\\quad\\Longleftrightarrow\\quad d=1\\ \\text{且}\\ t\\equiv 1\\pmod{4}.\n$$",
+          "title": "风车图的邻接矩阵分解",
+          "value": "这一分类确定了把多个完全图粘在同一个公共顶点上，能否得到单叶片完全图以外的可分解图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saieed Akbari",
+          "Mohamad Parsa Elahimanesh",
+          "Bobby Miraftab"
+        ],
+        "locator": "§5, Further research, item 1, printed p. 12 (PDF p. 12), “We ask to determine all pairs (d, t) for which W_{d,t} admits a factorization.”",
+        "path": "README.md",
+        "prior_credit": "Akbari, Elahimanesh and Miraftab record the friendship-graph obstruction and the factorable single-blade examples in §5, item 1. The complete-graph criterion of Maghsoudi, Miraftab and Suda gives the single-blade classification. The pinned TrureTuring Lean theorem gives the full equivalence for all admissible windmills.",
+        "revision": "c3cfc59a1d389714a7362272b8fd3c4773d07c99",
+        "sha256": "985f59471df3d05718523fc6fe08c2d106921bf6988ccdf8f83e81c5e564853c"
+      },
+      "state": "preparing",
+      "target_digest": "b4f94f7c1c0f84447f0b25228aa8d3da4937ca3656455ae3b7599f670f7292a6"
+    }
+  }
 }
