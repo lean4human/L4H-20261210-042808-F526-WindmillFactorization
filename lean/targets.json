@@ -24,6 +24,30 @@
           "value": "这一分类确定了把多个完全图粘在同一个公共顶点上，能否得到单叶片完全图以外的可分解图。"
         }
       },
+      "review": {
+        "boundary_cases": "The first allowed blade count is one and the first allowed clique order is three. These give the complete-graph and friendship-graph specializations, respectively.",
+        "correspondence": {
+          "conclusion": "Factorability for an admissible pair is equivalent to d = 1 and remainder one upon division of t by four.",
+          "correspondence": "The freeze preserves the definition of the windmill and the integer matrix equality. The biconditional formalizes the candidate complete answer to the paper’s all-pairs question.",
+          "definitions": "The carrier has one hub and d disjoint sets of t − 1 non-hub vertices. Each blade together with the hub is a complete graph.",
+          "hypotheses": "The integer bounds d ≥ 1 and t ≥ 3 identify exactly the admissible natural parameters. The two factors are simple undirected graphs indexed on the same finite carrier.",
+          "reviewer": "site-review-VTrmRVQTdDxALsfn1pGWZ4BiRw3EwODlYJfyyD7iXnY",
+          "scope": "The target covers §5 item 1. Section 5 item 2 concerns two non-transitive complete-graph factors, and §1 Problem 1 concerns general graph factorability.",
+          "source_statement": "The all-pairs question is in arXiv:2512.24864v1, §5 item 1, page 12. Sections 1 and 2 on pages 1 and 3 supply the factorization and graph conventions."
+        },
+        "dependencies": "The target imports Mathlib.Combinatorics.SimpleGraph.AdjMatrix. The full answer is supplied by the pinned TrureTuring result. Section 5 cites Maghsoudi, Miraftab and Suda for the complete-graph results.",
+        "domains": "Lean uses ℕ for the bounded parameters, Option (Fin d × Fin (t - 1)) for the common carrier, and ℤ for adjacency matrix entries and their product.",
+        "evidence": {
+          "audit_sha256": "f9f03d994576c47e6c18eb9bd6f86e5daa4bb29f9a25b43f04f89189b72492c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7fd7c2059b2cc3036f5af8e8247e0bf60158bb591e63893c4a5b42508652d763"
+        },
+        "nonvacuity": "The source supplies an admissible factorable single blade of order thirteen and an admissible obstruction at blade order three. All admissible windmills have nonzero adjacency entries.",
+        "preparer": "site-publication-c3cfc59a1d389714a7362272b8fd3c4773d07c99",
+        "reviewer": "site-review-VTrmRVQTdDxALsfn1pGWZ4BiRw3EwODlYJfyyD7iXnY",
+        "source_sha256": "985f59471df3d05718523fc6fe08c2d106921bf6988ccdf8f83e81c5e564853c",
+        "target_digest": "b4f94f7c1c0f84447f0b25228aa8d3da4937ca3656455ae3b7599f670f7292a6"
+      },
       "source": {
         "authors": [
           "Saieed Akbari",
@@ -36,7 +60,7 @@
         "revision": "c3cfc59a1d389714a7362272b8fd3c4773d07c99",
         "sha256": "985f59471df3d05718523fc6fe08c2d106921bf6988ccdf8f83e81c5e564853c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4f94f7c1c0f84447f0b25228aa8d3da4937ca3656455ae3b7599f670f7292a6"
     }
   }

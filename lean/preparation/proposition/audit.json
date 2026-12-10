@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The minimum blade count one and minimum order three are included. A zero blade count or order below three is outside the source domain.",
+      "clause": "parameter-domain",
+      "conclusion": "The equivalence must hold for every pair satisfying both bounds, for the windmill determined by that particular pair.",
+      "definitions": "The paper uses d for the number of cliques and t for their order. They are natural numbers on the allowed integer domain.",
+      "dependencies": "Identifying the bounded integers with their natural representatives preserves the comparisons with one and three.",
+      "hypotheses": "Both separate bounds are present as 1 ≤ d and 3 ≤ t. Every integer in either bounded domain has a unique natural representative.",
+      "nonvacuity": "The pair (1, 3) satisfies both bounds and realizes a negative classification case. The paper’s single-blade examples include a positive case at (1, 13).",
+      "quantifiers": "Section 5 item 1 asks for all integer pairs in the specified range. Lean quantifies both parameters universally under the two lower bounds.",
+      "scope_and_credit": "Both bounds and the universal parameter scope come from Akbari, Elahimanesh and Miraftab, arXiv:2512.24864v1 §5 item 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With d = 1 the graph is the complete graph of order t. With t = 3 each blade has two non-hub vertices and the windmill is a friendship graph.",
+      "clause": "windmill-construction",
+      "conclusion": "The adjacency cases yield the gluing of the complete graphs at exactly one common vertex. All adjacency entries between different non-hub blades are zero.",
+      "definitions": "The vertex none is the hub, and some (i, j) lies in blade i. The hub meets every other vertex and two distinct non-hub vertices meet exactly within a blade.",
+      "dependencies": "Option and the two Fin types index the vertices. The SimpleGraph fields certify adjacency symmetry and absence of loops.",
+      "hypotheses": "The hypothesis t ≥ 3 ensures t − 1 non-hub positions in each blade, and d ≥ 1 supplies at least one blade. The product type gives disjoint non-hub sets.",
+      "nonvacuity": "The hub and at least two non-hub vertices in a blade give a nonempty carrier and guarantee that every vertex has a neighbor.",
+      "quantifiers": "For each admissible d and t there is one hub and one vertex for every blade index paired with a non-hub position in that blade.",
+      "scope_and_credit": "The gluing and its adjacency description occur in §5 item 1. The frozen graph definition has the same body as windmill at the pinned TrureTuring revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The windmill has no isolated vertices. An isolated vertex of the first factor would force a zero product row, and an isolated vertex of the second would force a zero product column.",
+      "clause": "matrix-factorization",
+      "conclusion": "First multiply the adjacency matrix of the first factor by that of the second. The resulting matrix must equal the windmill adjacency matrix, matching A = BC.",
+      "definitions": "SimpleGraph represents undirected graphs with binary adjacency and a zero diagonal. The common finite carrier aligns matrix indices for ordinary integer multiplication.",
+      "dependencies": "Mathlib SimpleGraph.adjMatrix supplies binary adjacency over ℤ. Ordinary matrix multiplication sums the path contributions described in §2.",
+      "hypotheses": "The paper allows suitable vertex orderings. Relabelling the factors to the ordered windmill carrier realizes those orders using a shared vertex set.",
+      "nonvacuity": "Every admissible windmill has nonzero hub-to-blade entries, so any factor pair must realize those entries by integer counts of two-step paths.",
+      "quantifiers": "For each admissible windmill the factorization predicate is existential in the two factors. The product equation is an equality of whole matrices.",
+      "scope_and_credit": "The factorability definition is from §1 and the graph and product conventions are from §2. The same ordered product and carrier appear in the pinned theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order three falls in the friendship obstruction. For one blade the complete-graph criterion gives exactly the orders congruent to one modulo four within the admissible domain.",
+      "clause": "classification",
+      "conclusion": "Necessity deduces one blade and remainder one from any factorization. Sufficiency gives a factorization for every admissible pair satisfying both conditions.",
+      "definitions": "The condition d = 1 specifies one blade, and t % 4 = 1 expresses congruence of its order to one modulo four.",
+      "dependencies": "The paper cites Maghsoudi, Miraftab and Suda for the complete-graph criterion. The pinned TrureTuring declaration states the entire biconditional.",
+      "hypotheses": "The biconditional holds under both parameter bounds and uses the same shared-hub graph and ordinary adjacency-matrix factorability as the source.",
+      "nonvacuity": "The paper’s single-blade examples give an admissible positive case at order thirteen. The friendship family at order three gives admissible negative cases.",
+      "quantifiers": "For every allowed d and t the existence of a factorization is equivalent to the proposed arithmetic condition. This gives an answer for each admissible pair.",
+      "scope_and_credit": "Akbari, Elahimanesh and Miraftab ask for the complete windmill classification in §5 item 1. Maghsoudi, Miraftab and Suda establish the complete-graph criterion. The pinned TrureTuring theorem gives the full answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7fd7c2059b2cc3036f5af8e8247e0bf60158bb591e63893c4a5b42508652d763",
+  "repository": "lean4human/L4H-20261210-042808-F526-WindmillFactorization",
+  "reviewer_operation": "site-review-VTrmRVQTdDxALsfn1pGWZ4BiRw3EwODlYJfyyD7iXnY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target.lean preserve both parameter bounds, the full shared-hub graph and its adjacency cases, two simple factors on a common finite carrier, and equality of the ordinary integer matrix product. Necessity and sufficiency together answer the all-pairs question. The paper supplies the friendship obstruction and positive single-blade examples. The pinned TrureTuring declaration supplies the full equivalence.",
+  "source_digest": "985f59471df3d05718523fc6fe08c2d106921bf6988ccdf8f83e81c5e564853c",
+  "target_id": "proposition"
+}
